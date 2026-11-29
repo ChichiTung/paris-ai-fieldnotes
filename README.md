@@ -1,31 +1,12 @@
-# 巴黎 AI 科技展見習站 · Paris AI Fieldnotes
+# Paris AI Fieldnotes
 
-🔗 **網站 Website：<https://chichitung.github.io/paris-ai-fieldnotes/>**
+🔗 **Live site: <https://chichitung.github.io/paris-ai-fieldnotes/>**
 
-> AI 如何兼顧信任與溫度？
 > How can AI be both trustworthy and humane?
 
----
+**Paris AI Fieldnotes** turns an 18-day field trip to Paris into a public resource that anyone can read, use, and build on.
 
-## 中文
-
-「巴黎 AI 科技展見習站」把為期 18 天的巴黎見習，整理成大家都看得懂、用得到、也能延續下去的公開資源。
-
-網站以「科技展」與「AI 應用」為兩大入口，依參訪點整理 VivaTech、Station F（F/ai）、La French Tech 等地的 AI 產品：每項產品解決什麼問題、在什麼情境下使用，以及我帶去的問題與得到的回答。所有見習筆記也整理成**附出處的 AI 問答**，讀者可以直接提問，例如「法國 AI 新創如何處理資料保護？」，降低理解 AI 趨勢的門檻。
-
-整趟見習圍繞同一個主問題：**AI 如何兼顧信任與溫度**，也就是歐洲 AI 團隊如何在信任、資料保護與人機分工（Human-in-the-loop）之間做設計。
-
-網站以**中英雙語**呈現並**開源程式碼**。後續梯次的青年可以直接沿用版型、加入自己的見習紀錄，讓每一屆的成果累積在同一個平台，而不是一次性的專案。
-
-> **目前狀態：** 此版本為見習前的原型，參訪點與 AI 問答內容先依公開資料整理（來源列於網站頁尾）；見習期間的現場筆記與訪談，將於回國後補上。
-
-## English
-
-**Paris AI Fieldnotes** turns one person's 18-day field trip to Paris into a public resource that anyone can read, use, and build on.
-
-The site has two entry points, *tech fairs* and *AI applications*, and is organized by the places I visit: VivaTech, Station F (F/ai), La French Tech and more. For each AI product it records the problem it solves, the context it is used in, and the questions I brought along together with the answers I received. The notes are also available as a **sourced AI Q&A**, so readers can ask questions directly, such as *"How do French AI startups handle data protection?"*, and get answers that cite where they came from.
-
-The whole trip follows one guiding question: **how can AI be both trustworthy and humane?** It looks at how European AI teams design for trust, data protection and human-in-the-loop collaboration.
+The site has two entry points, *tech fairs* and *AI applications*, and is organized by the places I visit: VivaTech, Station F (F/ai), La French Tech and more. For each stop it records the problem AI products there solve, the context they are used in, and the question I brought along together with what I found. The notes can also be explored through a **sourced AI Q&A**, so readers can ask things like *"What is F/ai at Station F?"* and see where each answer comes from.
 
 The site is **bilingual (Traditional Chinese / English)** and **open source**. Future cohorts can reuse the template and add their own fieldnotes, so each year's work builds up on one shared platform instead of ending as a one-off project.
 
@@ -33,18 +14,83 @@ The site is **bilingual (Traditional Chinese / English)** and **open source**. F
 
 ---
 
-## 檔案 Files
+## Design principle
 
-| 檔案 File | 說明 Description |
+Everything on the page follows one rule: **carry a single question to every stop, and make the answer easy for anyone to follow.** The site is about AI products that earn trust, so it tries to behave that way itself: it says where every fact comes from, labels what is still a placeholder, and lets readers move at their own pace.
+
+## Key features
+
+### 1. Opening: one question, framed by touch
+
+![Opening screen with a robotic hand and the question "Can AI keep trust and warmth?"](docs/screenshots/1-hero.png)
+
+The site opens on a single question rather than a menu. A looping video of a robotic hand sets the theme, *the point where AI reaches people*, and the question sits in the reading position at the bottom left so it is the first thing read. The three tags on the right (Tech shows · AI startups · Human–AI handoff) preview what the site covers.
+
+If the video cannot load, or the visitor has *reduce motion* turned on, an SVG animation of two hands meeting takes its place, so the opening still works without heavy media.
+
+### 2. Stops: each visit is a conference badge
+
+![Carousel of colour-coded badge cards for VivaTech, Station F, La French Tech, Cité des sciences and Schoolab](docs/screenshots/2-stops.png)
+
+Each of the five stops is drawn as a **lanyard badge**, the object every visitor wears at a tech show. This keeps the page tied to the real experience of walking a show floor, and gives each stop a strong, recognisable shape.
+
+- Every stop has its own colour, which stays the same in the carousel, the question section and the notes grid, so readers can track a stop across the page.
+- The carousel can be dragged, clicked, played automatically or moved with the → key, so it works for mouse, touch and keyboard users.
+- Small floating labels (Trust, LLM, Human-in-the-loop, i18n, Open source) hint at the technical themes without adding paragraphs of text.
+
+### 3. Main question: one question, three threads
+
+![The badge flips into a field note while the heading reads "Trust / Data care"](docs/screenshots/3-question.png)
+
+As you scroll, the badge **flips over to become a field note**, and the main question breaks into three threads:
+
+| Thread | Focus |
 | --- | --- |
-| `index.html` | 網站本體（單一 HTML 檔）· The site itself, a single HTML file |
+| **Trust** | How European AI teams treat user data |
+| **Handoff** | Where the line between AI and people is drawn |
+| **Warmth** | Teaching AI to slow down when users are upset |
 
-## 沿用版型 Reuse the template
+The back of every badge uses the same three-part structure: **My question → From public sources → Bringing back**. Each visit is therefore recorded the same way: what I asked, what I found, and what I will turn into action in Taiwan.
 
-1. Fork 這個 repo · Fork this repo
-2. 修改 `index.html` 中的參訪點與筆記內容 · Edit the visit points and notes in `index.html`
-3. 在 Settings → Pages 選擇 `main` 分支發布 · Publish from the `main` branch under Settings → Pages
+### 4. Field notes: all stops at a glance
+
+![Grid of five colour-coded field note cards with key facts for each stop](docs/screenshots/4-notes.png)
+
+After the story-driven sections, the notes grid puts all five stops side by side for quick comparison. Each card shows three key facts taken from the organisation's own site or from tech.eu reporting, and the **?** button jumps straight to the Q&A about that stop.
+
+This part of the layout is inspired by how science museums such as the Cité des sciences present complex topics to a general audience: short facts, clear labels and one idea per card.
+
+### 5. Ask the notes: a sourced AI Q&A
+
+![Q&A panel answering "How can AI keep both trust and warmth?"](docs/screenshots/5-ask.png)
+
+The field notes are presented as a Q&A that readers can question. They can pick a suggested question or type their own.
+
+- **Every answer shows its source** as a chip that links to the original page. This is the same transparency the site looks for in European AI products.
+- **Honest placeholders.** When there is no on-site answer yet, the reply is labelled *Updated after the trip* rather than filled with guesses, and a note under the questions states that the current content is sample content.
+- The dark panel deliberately breaks from the light sections above, to show that this part works differently: here the reader asks the questions.
 
 ---
 
-董元琪 · 「巴黎新創夢想家」見習計畫 (M-2-6)
+## Built with
+
+- **One HTML file, no build step.** Plain HTML, CSS and JavaScript, so anyone can fork it and edit it without installing anything.
+- **Bilingual in place.** The 中 / EN toggle swaps every label, stop, note and answer without reloading the page.
+- **Accessible by default.** Keyboard navigation, `aria-live` updates for changing headings, and a reduced-motion fallback for all animation.
+
+## Reuse the template
+
+1. Fork this repo.
+2. Edit the stops, notes and Q&A entries in `index.html` (the `STOPS`, `STEPS` and `QA` arrays).
+3. Publish from the `main` branch under **Settings → Pages**.
+
+## Files
+
+| File | Description |
+| --- | --- |
+| `index.html` | The site itself (a single HTML file) |
+| `docs/screenshots/` | Screenshots used in this README |
+
+---
+
+Yuan-Chi Tung · *Paris Startup Dreamers* field trip programme (M-2-6)
