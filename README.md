@@ -37,13 +37,12 @@ The site is **bilingual (Traditional Chinese / English)** and **open source**. F
 
 | 檔案 File | 說明 Description |
 | --- | --- |
-| `paris-ai-fieldnotes-v3.html` | 網站本體（單一 HTML 檔）· The site itself, a single HTML file |
-| `index.html` | 導向網站本體 · Redirects to the main page |
+| `index.html` | 網站本體（單一 HTML 檔）· The site itself, a single HTML file |
 
 ## 沿用版型 Reuse the template
 
 1. Fork 這個 repo · Fork this repo
-2. 修改 `paris-ai-fieldnotes-v3.html` 中的參訪點與筆記內容 · Edit the visit points and notes in `paris-ai-fieldnotes-v3.html`
+2. 修改 `index.html` 中的參訪點與筆記內容 · Edit the visit points and notes in `index.html`
 3. 在 Settings → Pages 選擇 `main` 分支發布 · Publish from the `main` branch under Settings → Pages
 
 ---

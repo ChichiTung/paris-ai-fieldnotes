@@ -1,7 +1,6 @@
 # 只追蹤網頁本身，其餘資料（計劃書、簡章、圖片、PDF）不上傳
 /*
 !/.gitignore
-!/paris-ai-fieldnotes-v3.html
 !/index.html
 !/README.md
 !/.nojekyll
