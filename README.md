@@ -89,6 +89,7 @@ The field notes are presented as a Q&A that readers can question. They can pick 
 | File | Description |
 | --- | --- |
 | `index.html` | The site itself (a single HTML file) |
+| `assets/hero.mp4` | Opening video, hosted in the repo so it always loads with the site |
 | `docs/screenshots/` | Screenshots used in this README |
 
 ---
