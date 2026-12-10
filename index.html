@@ -500,7 +500,9 @@ vbT();addEventListener('resize',vbT);
 const vid=$('#hv');
 function useSvg(){if(touchS.classList.contains('vid-on')||touchS.classList.contains('svg-on'))return;touchS.classList.add('svg-on');T0=performance.now();lastTouch=-1}
 function useVid(){touchS.classList.remove('svg-on');touchS.classList.add('vid-on')}
-if(RM){useSvg()}else{vid.addEventListener('playing',useVid,{once:true});vid.addEventListener('error',useSvg);setTimeout(()=>{if(vid.readyState<3)useSvg()},4000);const pr=vid.play();if(pr&&pr.catch)pr.catch(useSvg)}
+if(RM){useSvg()}else{vid.addEventListener('playing',useVid);vid.addEventListener('error',useSvg);setTimeout(()=>{if(vid.readyState<3)useSvg()},4000);const tryPlay=()=>{const pr=vid.play();return pr&&pr.catch?pr:Promise.resolve()};tryPlay().catch(useSvg);
+  /* autoplay blocked or paused by the browser (e.g. Safari Low Power Mode): start on the first click, tap or key press */
+  const kick=()=>{if(vid.paused&&!vid.error)tryPlay().catch(()=>{})};['pointerdown','touchend','keydown','click'].forEach(ev=>addEventListener(ev,kick,{passive:true,capture:true}));document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()})}
 /* frame */
 let p3seen=false;
 function frame(now){
